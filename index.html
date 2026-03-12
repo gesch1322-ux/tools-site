@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tools Site</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h1, h2 { color: #333; }
+        button { margin: 5px 0; padding: 10px 15px; font-size: 16px; cursor: pointer; }
+        p { font-size: 16px; }
+        .tool { margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Tools Site!</h1>
+    <p>Click the buttons below to use our tools.</p>
+
+    <div class="tool">
+        <h2>Password Generator</h2>
+        <button onclick="generatePassword()">Generate Password</button>
+        <p id="password"></p>
+    </div>
+
+    <div class="tool">
+        <h2>Random Number Generator</h2>
+        <button onclick="generateNumber()">Generate Number</button>
+        <p id="number"></p>
+    </div>
+
+    <div class="tool">
+        <h2>Coin Flip</h2>
+        <button onclick="flipCoin()">Flip Coin</button>
+        <p id="coin"></p>
+    </div>
+
+    <div class="tool">
+        <h2>Dice Roller</h2>
+        <button onclick="rollDice()">Roll Dice</button>
+        <p id="dice"></p>
+    </div>
+
+    <div class="tool">
+        <h2>Random Color Generator</h2>
+        <button onclick="generateColor()">Generate Color</button>
+        <p id="color"></p>
+    </div>
+
+    <script>
+        function generatePassword() {
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()";
+            let password = "";
+            for (let i = 0; i < 12; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById("password").innerText = password;
+        }
+
+        function generateNumber() {
+            const num = Math.floor(Math.random() * 1000);
+            document.getElementById("number").innerText = num;
+        }
+
+        function flipCoin() {
+            const result = Math.random() < 0.5 ? "Heads" : "Tails";
+            document.getElementById("coin").innerText = result;
+        }
+
+        function rollDice() {
+            const result = Math.floor(Math.random() * 6) + 1;
+            document.getElementById("dice").innerText = result;
+        }
+
+        function generateColor() {
+            const color = "#" + Math.floor(Math.random()*16777215).toString(16);
+            document.getElementById("color").innerText = color;
+        }
+    </script>
+</body>
+</html>
